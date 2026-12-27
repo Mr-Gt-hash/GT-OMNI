@@ -1,0 +1,37 @@
+name: GT-OMNI CI & Security Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-gt-omni:
+    name: Validate Registry, Tests & Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate 22 modes and 220 commands registry
+        run: python main.py validate-registry
+
+      - name: Check optional hardware profile (CPU fallback)
+        run: python main.py hardware-check
+
+      - name: Run full unittest & security suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test CLI orchestration plan
+        run: python main.py plan "/GT-OMNI /MODE-VERIFY /FINAL-VERIFY Verify CI pipeline"

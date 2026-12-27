@@ -7,6 +7,7 @@
 ![Modes](https://img.shields.io/badge/Specialized%20Modes-22-blueviolet)
 ![Commands](https://img.shields.io/badge/Unique%20Commands-220-orange)
 ![Tests](https://img.shields.io/badge/Unit%20%26%20CLI%20Tests-35%2F35%20Passing-brightgreen)
+[![GT-OMNI CI](https://github.com/Mr-Gt-hash/GT-OMNI/actions/workflows/ci.yml/badge.svg)](https://github.com/Mr-Gt-hash/GT-OMNI/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
 **Project Owner:** Gaurav Thakur  
