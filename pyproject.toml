@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gt-omni"
+version = "1.0.0"
+description = "GT-OMNI AI Command System v1.0 - Modular AI command orchestration, verification, and workflow framework"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "Gaurav Thakur" }
+]
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+gt-omni = "main:main"
+
+[tool.setuptools.packages.find]
+include = ["core*"]

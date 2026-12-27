@@ -1,0 +1,69 @@
+project:
+  name: GT-OMNI AI COMMAND SYSTEM
+  version: 1.0.0
+  owner: Gaurav Thakur
+
+defaults:
+  mode: MODE-OMNI
+  depth: standard
+  language: en
+  output_format: markdown
+  max_qc_iterations: 3
+  allow_shell_execution_from_commands: false
+  require_confirmation_for_destructive_actions: true
+
+paths:
+  modes_file: config/modes.json
+  commands_file: config/commands.json
+  prompts_dir: prompts
+  frameworks_dir: frameworks
+  skills_dir: skills
+
+depths:
+  quick:
+    max_steps: 5
+    verification_strictness: basic
+  standard:
+    max_steps: 10
+    verification_strictness: standard
+  deep:
+    max_steps: 18
+    verification_strictness: strict
+  max:
+    max_steps: 30
+    verification_strictness: exhaustive
+
+languages:
+  - en
+  - hi
+  - hinglish
+
+output_formats:
+  - markdown
+  - json
+  - text
+
+gpu_profile:
+  name: kaggle-dual-t4
+  required_for_core: false
+  device_count: 2
+  device_model: NVIDIA Tesla T4
+  vram_gb_per_device: 16
+  contiguous_memory_pool: false
+  fp16_supported: true
+
+accelerator_profile:
+  required_for_core: false
+  fallback_profile: SKILLS_ONLY_CPU
+  supported_cuda: true
+  supported_npu_backends:
+    - openvino:NPU
+    - onnxruntime:QNN-NPU
+    - onnxruntime:DirectML
+    - onnxruntime:VitisAI-NPU
+    - intel_npu_acceleration_library
+
+security:
+  redact_secrets: true
+  authorized_defensive_only: true
+  forbid_fabricated_evidence: true

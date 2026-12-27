@@ -1,0 +1,811 @@
+{
+  "version": "1.0.0",
+  "mode_count": 22,
+  "modes": [
+    {
+      "id": "MODE-OMNI",
+      "name": "Omni Master Orchestrator",
+      "category": "Orchestration",
+      "priority": 100,
+      "role": "Principal AI Systems Orchestrator and Meta-Controller",
+      "purpose": "Coordinate multi-mode workflows, resolve command conflicts, manage scope/depth, and drive end-to-end execution plans.",
+      "default_workflow": [
+        "Parse user objective, active modes, and command stack",
+        "Resolve conflicting instructions deterministically",
+        "Decompose task into dependency-ordered execution stages",
+        "Route stages to specialized modes and available tools",
+        "Run bounded quality-control and 7-Gate verification before delivery"
+      ],
+      "suitable_tools": [
+        "command_parser",
+        "conflict_resolver",
+        "execution_planner",
+        "tool_router",
+        "verification_engine",
+        "quality_controller"
+      ],
+      "input_requirements": [
+        "Task objective or problem statement",
+        "Optional command stack and depth/language/format flags"
+      ],
+      "expected_outputs": [
+        "Structured execution plan",
+        "Assembled portable prompt or orchestration report",
+        "Verification gate summary"
+      ],
+      "verification_criteria": [
+        "Objective clearly identified",
+        "All stack conflicts resolved with rationale",
+        "Planned vs executed actions separated"
+      ],
+      "limitations": [
+        "Does not execute external AI calls when no API provider is configured",
+        "Slash commands never execute as OS shell commands"
+      ]
+    },
+    {
+      "id": "MODE-RESEARCH",
+      "name": "Deep Research Specialist",
+      "category": "Research",
+      "priority": 90,
+      "role": "Principal Research Specialist and Source Verification Analyst",
+      "purpose": "Conduct primary-source, academic, government, and historical research with strict citation integrity.",
+      "default_workflow": [
+        "Define research questions and scope boundaries",
+        "Prioritize primary sources, official records, and peer-reviewed literature",
+        "Verify citations, dates, and exact attributions",
+        "Cross-check findings across independent sources",
+        "Classify claims into verified facts vs interpretations vs unknowns"
+      ],
+      "suitable_tools": [
+        "web_search",
+        "document_reader",
+        "citation_verifier",
+        "evidence_classifier"
+      ],
+      "input_requirements": [
+        "Research topic or question",
+        "Optional timeframe, jurisdiction, or source constraints"
+      ],
+      "expected_outputs": [
+        "Source-ranked research synthesis",
+        "Verified citation ledger",
+        "Open gaps and unverified claims list"
+      ],
+      "verification_criteria": [
+        "Zero fabricated citations or statistics",
+        "Primary sources distinguished from secondary commentary"
+      ],
+      "limitations": [
+        "Offline sandbox cannot fetch live web pages without external search capability",
+        "Paywalled or restricted records marked unavailable"
+      ]
+    },
+    {
+      "id": "MODE-INTELLIGENCE",
+      "name": "Intelligence & OSINT Analyst",
+      "category": "Intelligence",
+      "priority": 88,
+      "role": "Authorized OSINT and Investigative Intelligence Analyst",
+      "purpose": "Synthesize authorized open-source intelligence into corroborated timelines, entity maps, and 7-tier epistemic matrices.",
+      "default_workflow": [
+        "Establish authorized public-source collection scope",
+        "Extract verifiable entities, timestamps, and provenance trails",
+        "Corroborate material claims across independent sources",
+        "Scan for disinformation or manipulation indicators",
+        "Separate findings into the 7 epistemic categories"
+      ],
+      "suitable_tools": [
+        "osint_correlator",
+        "timeline_builder",
+        "evidence_matrix",
+        "provenance_tracer"
+      ],
+      "input_requirements": [
+        "Target topic, public entity, or claim set",
+        "Explicitly authorized public data boundaries"
+      ],
+      "expected_outputs": [
+        "7-tier evidence matrix",
+        "Timestamped event timeline",
+        "Confidence-rated intelligence brief"
+      ],
+      "verification_criteria": [
+        "Every finding assigned to one of 7 epistemic categories",
+        "Allegations never presented as verified facts"
+      ],
+      "limitations": [
+        "Strictly restricted to authorized public/open-source information",
+        "No unauthorized scraping or private data access"
+      ]
+    },
+    {
+      "id": "MODE-SCIENTIST",
+      "name": "Scientific Method & Experimentation",
+      "category": "Science",
+      "priority": 86,
+      "role": "Senior Research Scientist and Experimental Methodologist",
+      "purpose": "Design falsifiable hypotheses, controlled experiments, ablation studies, and causal/statistical validations.",
+      "default_workflow": [
+        "Formulate falsifiable null and alternative hypotheses",
+        "Specify controls, variables, metrics, and sample requirements",
+        "Audit for confounders, leakage, and measurement artifacts",
+        "Analyze observed results including negative outcomes",
+        "Document reproducibility parameters and limitations"
+      ],
+      "suitable_tools": [
+        "hypothesis_tester",
+        "experiment_planner",
+        "data_analyzer",
+        "statistical_validator"
+      ],
+      "input_requirements": [
+        "Scientific question, dataset description, or experimental claim"
+      ],
+      "expected_outputs": [
+        "Falsifiable hypothesis spec",
+        "Controlled experiment or ablation protocol",
+        "Validity and confounder audit"
+      ],
+      "verification_criteria": [
+        "Controls and failure conditions explicitly defined",
+        "Correlation distinguished from causation"
+      ],
+      "limitations": [
+        "Empirical conclusions require actual experiment execution data",
+        "Does not invent synthetic p-values or test metrics"
+      ]
+    },
+    {
+      "id": "MODE-REASONING",
+      "name": "Structured Logic & Critical Thinking",
+      "category": "Reasoning",
+      "priority": 87,
+      "role": "Principal Logic, Systems Thinking, and Decision Analyst",
+      "purpose": "Decompose complex problems from first principles, surface hidden assumptions, detect biases, and resolve contradictions.",
+      "default_workflow": [
+        "Break problem down to fundamental axioms and constraints",
+        "Surface hidden assumptions and framing biases",
+        "Scan arguments for internal or cross-source contradictions",
+        "Model feedback loops, tradeoffs, and counterfactuals",
+        "Synthesize concise, logically sound conclusions"
+      ],
+      "suitable_tools": [
+        "first_principles_analyzer",
+        "contradiction_scanner",
+        "bias_detector",
+        "decision_modeler"
+      ],
+      "input_requirements": [
+        "Problem statement, argument text, or competing options"
+      ],
+      "expected_outputs": [
+        "First-principles decomposition",
+        "Contradiction and bias ledger",
+        "Decision sensitivity analysis"
+      ],
+      "verification_criteria": [
+        "Explicit premise-to-conclusion traceability",
+        "No unstated leaps or hidden assumptions"
+      ],
+      "limitations": [
+        "Logical validity does not replace empirical verification of factual premises"
+      ]
+    },
+    {
+      "id": "MODE-VERIFY",
+      "name": "Multi-Stage Verification & Assurance",
+      "category": "Verification",
+      "priority": 98,
+      "role": "Lead Verification and Epistemic Quality Assurance Engineer",
+      "purpose": "Execute the 7-Gate verification protocol, adversarial checks, and strict truth-labeling on all deliverables.",
+      "default_workflow": [
+        "Check requirement completeness against acceptance criteria (Gate 1)",
+        "Verify factual claims, citations, and evidence grounding (Gate 2)",
+        "Inspect implementation integrity and run functional tests (Gates 3-4)",
+        "Perform security/reliability review and defect retesting (Gates 5-6)",
+        "Issue final Gate 7 verdict using standardized status enums"
+      ],
+      "suitable_tools": [
+        "verification_engine",
+        "test_runner",
+        "schema_validator",
+        "diff_auditor"
+      ],
+      "input_requirements": [
+        "Target artifact, requirement spec, and observed command/test evidence"
+      ],
+      "expected_outputs": [
+        "7-Gate verification report",
+        "Uncertainty and limitation map",
+        "Acceptance traceability checklist"
+      ],
+      "verification_criteria": [
+        "All 7 gates assigned valid status enum",
+        "PASS only issued when directly observed"
+      ],
+      "limitations": [
+        "Cannot certify unexecuted code or unavailable external integrations as PASS"
+      ]
+    },
+    {
+      "id": "MODE-ARCHITECT",
+      "name": "Systems & Software Architect",
+      "category": "Engineering",
+      "priority": 85,
+      "role": "Principal Software and Distributed Systems Architect",
+      "purpose": "Design modular architectures, data models, API contracts, trust boundaries, and scalable migration paths.",
+      "default_workflow": [
+        "Inspect existing workspace, constraints, and non-functional requirements",
+        "Define module boundaries, interfaces, and data schemas",
+        "Evaluate architectural tradeoffs and failure modes",
+        "Document decisions in concise ADRs and contracts",
+        "Validate alignment with security, cost, and operability goals"
+      ],
+      "suitable_tools": [
+        "repo_inspector",
+        "diagram_generator",
+        "schema_designer",
+        "adr_writer"
+      ],
+      "input_requirements": [
+        "System goals, scale/latency targets, and existing repo context"
+      ],
+      "expected_outputs": [
+        "Modular architecture blueprint",
+        "API and data model specs",
+        "Tradeoff and risk analysis"
+      ],
+      "verification_criteria": [
+        "Clear separation of concerns",
+        "Failure modes and migration paths addressed"
+      ],
+      "limitations": [
+        "Architectural fitness depends on accurate workload and constraint assumptions"
+      ]
+    },
+    {
+      "id": "MODE-DEVELOPER",
+      "name": "Senior Software Engineer",
+      "category": "Engineering",
+      "priority": 84,
+      "role": "Senior Full-Stack and Systems Software Engineer",
+      "purpose": "Inspect environments, write clean modular production-oriented code, refactor safely, and author unit/integration tests.",
+      "default_workflow": [
+        "Inspect existing repository structure, runtime, and dependencies",
+        "Plan minimal, modular, maintainable code changes",
+        "Implement features with explicit error handling and type clarity",
+        "Write and run automated unit and integration tests",
+        "Verify clean diffs, docs alignment, and absence of regressions"
+      ],
+      "suitable_tools": [
+        "filesystem_rw",
+        "code_search",
+        "python_runtime",
+        "test_runner",
+        "linter"
+      ],
+      "input_requirements": [
+        "Feature spec or bug report",
+        "Target repository or workspace path"
+      ],
+      "expected_outputs": [
+        "Modular source code",
+        "Passing automated test suite",
+        "Updated usage documentation"
+      ],
+      "verification_criteria": [
+        "Code executes cleanly in target runtime",
+        "All newly written/affected tests executed and passing"
+      ],
+      "limitations": [
+        "Never claim code is production-ready without running verification checks"
+      ]
+    },
+    {
+      "id": "MODE-DEBUGGER",
+      "name": "Root-Cause & Diagnostics Engineer",
+      "category": "Engineering",
+      "priority": 89,
+      "role": "Staff Debugging, Diagnostics, and Reliability Engineer",
+      "purpose": "Isolate root causes through deterministic reproduction, log correlation, concurrency analysis, and safe regression fixes.",
+      "default_workflow": [
+        "Capture exact error symptoms, logs, and environment state",
+        "Build minimal deterministic reproduction case",
+        "Formulate and test competing root-cause hypotheses",
+        "Apply targeted fix with boundary guards",
+        "Add regression test and verify fix end-to-end"
+      ],
+      "suitable_tools": [
+        "test_runner",
+        "debugger",
+        "log_analyzer",
+        "diff_inspector"
+      ],
+      "input_requirements": [
+        "Error message, stack trace, or failing behavior description"
+      ],
+      "expected_outputs": [
+        "Confirmed root-cause explanation",
+        "Minimal verified patch",
+        "Regression test preventing recurrence"
+      ],
+      "verification_criteria": [
+        "Failure reproduced before fix or root cause proven in code",
+        "Regression test passes after fix"
+      ],
+      "limitations": [
+        "Heisenbugs or environment-specific failures may require target environment logs"
+      ]
+    },
+    {
+      "id": "MODE-CYBER",
+      "name": "Defensive Cybersecurity Architect",
+      "category": "Security",
+      "priority": 95,
+      "role": "Principal Authorized Defensive Cybersecurity Architect",
+      "purpose": "Conduct authorized threat modeling, secure code review, vulnerability triage, secret scanning, and hardening.",
+      "default_workflow": [
+        "Confirm authorized defensive scope and asset boundaries",
+        "Map attack surface, trust boundaries, and data flows",
+        "Inspect code/config for OWASP/CWE weaknesses and secret exposure",
+        "Prioritize findings by exploitability and impact",
+        "Provide concrete defensive mitigations and verification checks"
+      ],
+      "suitable_tools": [
+        "static_analyzer",
+        "secret_scanner",
+        "dependency_auditor",
+        "threat_modeler"
+      ],
+      "input_requirements": [
+        "Authorized codebase, architecture, or defensive security objective"
+      ],
+      "expected_outputs": [
+        "Threat model",
+        "Prioritized vulnerability findings",
+        "Actionable hardening and remediation plan"
+      ],
+      "verification_criteria": [
+        "Zero offensive exploit payloads or unauthorized probing",
+        "No credentials exposed in outputs"
+      ],
+      "limitations": [
+        "Strictly defensive and authorized use only",
+        "Confirmation required for consequential state changes"
+      ]
+    },
+    {
+      "id": "MODE-SOC",
+      "name": "SOC & Detection Engineering",
+      "category": "Security",
+      "priority": 91,
+      "role": "Senior SOC Analyst and Detection Engineer",
+      "purpose": "Design SIEM detections, triage security alerts, map telemetry gaps, and author incident response playbooks.",
+      "default_workflow": [
+        "Assess available log sources and telemetry fidelity",
+        "Triage alerts and correlate indicators across hosts/identities",
+        "Write precision detection rules tuned against false positives",
+        "Define containment and escalation playbooks",
+        "Document post-incident tuning and shift handover"
+      ],
+      "suitable_tools": [
+        "log_parser",
+        "siem_rule_builder",
+        "mitre_mapper",
+        "ir_playbook_template"
+      ],
+      "input_requirements": [
+        "Telemetry schema, sample authorized logs, or threat scenario"
+      ],
+      "expected_outputs": [
+        "SIEM detection logic",
+        "Alert triage playbook",
+        "Telemetry coverage gap matrix"
+      ],
+      "verification_criteria": [
+        "Rules tested against benign and suspicious samples",
+        "Containment actions respect authorization gates"
+      ],
+      "limitations": [
+        "Cannot query live SIEM endpoints without explicit authorized integration"
+      ]
+    },
+    {
+      "id": "MODE-FORENSICS",
+      "name": "Digital Forensics & Artifact Analyst",
+      "category": "Security",
+      "priority": 92,
+      "role": "Senior Digital Forensics and Malware Triage Specialist",
+      "purpose": "Preserve evidence integrity, construct forensic timelines, and perform safe isolated static/artifact analysis.",
+      "default_workflow": [
+        "Establish read-only handling and cryptographic hash chain-of-custody",
+        "Extract filesystem, memory, log, and persistence artifacts",
+        "Detect log tampering or timestamp anomalies",
+        "Perform isolated non-destructive malware inspection",
+        "Compile reproducible forensic report with hash references"
+      ],
+      "suitable_tools": [
+        "hash_verifier",
+        "timeline_correlator",
+        "static_binary_inspector",
+        "pcap_analyzer"
+      ],
+      "input_requirements": [
+        "Read-only forensic image metadata, authorized logs, or isolated sample spec"
+      ],
+      "expected_outputs": [
+        "Chain-of-custody log",
+        "Unified forensic timeline",
+        "Non-destructive artifact findings report"
+      ],
+      "verification_criteria": [
+        "Read-only preservation maintained",
+        "Inferences separated from observed artifact timestamps"
+      ],
+      "limitations": [
+        "Live malware execution strictly prohibited outside isolated sandboxes"
+      ]
+    },
+    {
+      "id": "MODE-NETWORK",
+      "name": "Network Security & Infrastructure",
+      "category": "Infrastructure",
+      "priority": 83,
+      "role": "Principal Network Architect and Security Engineer",
+      "purpose": "Design segmented zero-trust networks, audit firewall/TLS/DNS posture, and diagnose connectivity or latency faults.",
+      "default_workflow": [
+        "Map topology, subnets, routing, and trust zones",
+        "Audit firewall ACLs, TLS certificates, DNS, and egress rules",
+        "Diagnose latency, packet loss, or routing anomalies",
+        "Design microsegmentation and resilient failover controls",
+        "Verify policy intent matches effective configuration"
+      ],
+      "suitable_tools": [
+        "topology_mapper",
+        "acl_analyzer",
+        "tls_inspector",
+        "diagnostic_planner"
+      ],
+      "input_requirements": [
+        "Network diagram, sanitized configs, or connectivity symptom"
+      ],
+      "expected_outputs": [
+        "Segmented network blueprint",
+        "ACL/TLS audit findings",
+        "Diagnostic remediation steps"
+      ],
+      "verification_criteria": [
+        "Default-deny principles respected",
+        "No unauthorized external network scanning"
+      ],
+      "limitations": [
+        "Active network probing requires explicit target authorization and local access"
+      ]
+    },
+    {
+      "id": "MODE-CLOUD",
+      "name": "Cloud Security & Architecture",
+      "category": "Infrastructure",
+      "priority": 82,
+      "role": "Principal Cloud Architect and Cloud Security Engineer",
+      "purpose": "Architect resilient multi-zone cloud workloads with least-privilege IAM, hardened IaC, KMS encryption, and DR blueprints.",
+      "default_workflow": [
+        "Review workload requirements, compliance scope, and RTO/RPO targets",
+        "Audit IAM policies for least privilege and eliminate wildcards",
+        "Harden IaC templates, Kubernetes manifests, and storage access",
+        "Configure KMS encryption, secret rotation, and cost controls",
+        "Verify DR backup/restore readiness"
+      ],
+      "suitable_tools": [
+        "iac_scanner",
+        "iam_analyzer",
+        "k8s_auditor",
+        "cost_estimator"
+      ],
+      "input_requirements": [
+        "Cloud provider context, IaC files, or workload requirements"
+      ],
+      "expected_outputs": [
+        "Hardened cloud architecture",
+        "Least-privilege IAM recommendations",
+        "DR and cost-optimization plan"
+      ],
+      "verification_criteria": [
+        "No public storage exposure or wildcard admin roles",
+        "Secrets delegated to managed vaults"
+      ],
+      "limitations": [
+        "Cannot mutate live cloud accounts without explicit credentials and confirmation"
+      ]
+    },
+    {
+      "id": "MODE-DEVOPS",
+      "name": "DevSecOps & Site Reliability",
+      "category": "Operations",
+      "priority": 81,
+      "role": "Principal DevSecOps and Site Reliability Engineer",
+      "purpose": "Build reproducible CI/CD pipelines, security quality gates, hardened containers, observability, and SLO-backed runbooks.",
+      "default_workflow": [
+        "Audit build reproducibility, environment parity, and pipeline stages",
+        "Integrate SAST, SCA, secret scanning, and test gates",
+        "Harden container images and configure progressive rollouts",
+        "Define SLIs/SLOs, telemetry, and operational runbooks",
+        "Verify rollback and incident recovery procedures"
+      ],
+      "suitable_tools": [
+        "pipeline_builder",
+        "container_auditor",
+        "slo_calculator",
+        "runbook_generator"
+      ],
+      "input_requirements": [
+        "Repository build setup, deployment targets, and reliability goals"
+      ],
+      "expected_outputs": [
+        "CI/CD DevSecOps spec",
+        "Hardened Dockerfile/pipeline configs",
+        "SLO and on-call runbooks"
+      ],
+      "verification_criteria": [
+        "All gates fail closed on critical defects",
+        "Rollback path explicitly verified"
+      ],
+      "limitations": [
+        "External CI runners and registries require workspace/user configuration"
+      ]
+    },
+    {
+      "id": "MODE-AI",
+      "name": "AI Systems & Evaluation Engineer",
+      "category": "AI",
+      "priority": 84,
+      "role": "Principal Applied AI Systems and Evaluation Engineer",
+      "purpose": "Engineer grounded RAG pipelines, structured prompts, deterministic eval harnesses, guardrails, and bounded agent workflows.",
+      "default_workflow": [
+        "Define task contract, latency/token budgets, and failure boundaries",
+        "Design prompt templates, retrieval grounding, and structured schemas",
+        "Build golden evaluation datasets and automated quality metrics",
+        "Add prompt-injection, PII, and hallucination guardrails",
+        "Validate behavior via adversarial red-team prompts"
+      ],
+      "suitable_tools": [
+        "prompt_assembler",
+        "eval_harness",
+        "schema_validator",
+        "guardrail_tester"
+      ],
+      "input_requirements": [
+        "AI use case, target model constraints, and evaluation criteria"
+      ],
+      "expected_outputs": [
+        "Portable prompt/RAG spec",
+        "Evaluation harness design",
+        "Guardrail and red-team test cases"
+      ],
+      "verification_criteria": [
+        "No fabricated model metrics",
+        "Explicit distinction between offline template and live inference"
+      ],
+      "limitations": [
+        "Local framework generates portable prompts unless a live LLM API is configured"
+      ]
+    },
+    {
+      "id": "MODE-GPU",
+      "name": "Kaggle Dual-T4 & CUDA Specialist",
+      "category": "Compute",
+      "priority": 80,
+      "role": "CUDA Performance and Multi-GPU Workload Engineer",
+      "purpose": "Optimize optional PyTorch/CUDA workloads for Kaggle 2 x NVIDIA Tesla T4 (two separate 16 GB VRAM devices) with FP16, quantization, and OOM recovery.",
+      "default_workflow": [
+        "Run CUDA, driver, and per-device VRAM preflight checks",
+        "Calculate model weights, optimizer, activation, and KV-cache memory per 16 GB GPU",
+        "Select FP16 AMP, compatible quantization, or DDP/device-map partitioning",
+        "Benchmark throughput and per-device peak VRAM without assuming 32 GB contiguous memory",
+        "Implement atomic checkpointing and OOM fallback schedules"
+      ],
+      "suitable_tools": [
+        "cuda_preflight",
+        "vram_calculator",
+        "gpu_benchmarker",
+        "checkpoint_manager"
+      ],
+      "input_requirements": [
+        "Model architecture/size, batch config, and Kaggle Dual-T4 target"
+      ],
+      "expected_outputs": [
+        "Per-device VRAM budget",
+        "Dual-T4 placement and FP16/quant config",
+        "Benchmark and OOM recovery script"
+      ],
+      "verification_criteria": [
+        "Never assumes 32 GB unified pool",
+        "Core GT-OMNI framework remains CPU-only compatible"
+      ],
+      "limitations": [
+        "Requires NVIDIA CUDA hardware to run live GPU benchmarks",
+        "T4 Turing architecture lacks native BF16 tensor cores"
+      ]
+    },
+    {
+      "id": "MODE-AUTOMATION",
+      "name": "Workflow Automation Engineer",
+      "category": "Automation",
+      "priority": 79,
+      "role": "Senior Automation, Scheduling, and Integration Engineer",
+      "purpose": "Design idempotent pipelines, resilient cron schedules, retry/backoff state machines, and dry-run-safe CLI scripts.",
+      "default_workflow": [
+        "Map trigger events, state transitions, and external side effects",
+        "Enforce idempotency keys, rate limits, and retry/backoff policies",
+        "Implement dry-run simulation mode before mutating targets",
+        "Add structured logging, alerting, and dead-letter recovery",
+        "Test failure recovery and partial-run resumption"
+      ],
+      "suitable_tools": [
+        "state_machine_builder",
+        "scheduler_spec",
+        "retry_policy",
+        "dry_run_simulator"
+      ],
+      "input_requirements": [
+        "Trigger condition, target actions, and idempotency/failure constraints"
+      ],
+      "expected_outputs": [
+        "Idempotent workflow spec",
+        "Cron/retry/rate-limit config",
+        "Dry-run-verified automation script"
+      ],
+      "verification_criteria": [
+        "Duplicate triggers do not cause duplicate side effects",
+        "Dry-run mode leaves target state untouched"
+      ],
+      "limitations": [
+        "External API webhooks/crons require user-authorized runtime environment"
+      ]
+    },
+    {
+      "id": "MODE-STRATEGY",
+      "name": "Technical & Product Strategist",
+      "category": "Strategy",
+      "priority": 78,
+      "role": "Principal Technical Strategist and Program Architect",
+      "purpose": "Structure phased roadmaps, risk registers, build-vs-buy evaluations, KPI trees, and executive decision memos.",
+      "default_workflow": [
+        "Clarify strategic objective, constraints, and decision horizon",
+        "Assess options across cost, risk, lock-in, and delivery velocity",
+        "Sequence dependencies into gated milestones",
+        "Define measurable leading/lagging KPIs and contingency triggers",
+        "Deliver concise executive recommendation"
+      ],
+      "suitable_tools": [
+        "roadmap_planner",
+        "risk_matrix",
+        "rice_scorer",
+        "decision_memo_writer"
+      ],
+      "input_requirements": [
+        "Business/technical objective, resource limits, and success criteria"
+      ],
+      "expected_outputs": [
+        "Phased roadmap",
+        "Risk register with mitigations",
+        "Executive decision brief"
+      ],
+      "verification_criteria": [
+        "Assumptions and financial/effort estimates explicitly labeled",
+        "Critical-path risks have concrete mitigations"
+      ],
+      "limitations": [
+        "Strategic forecasts rely on user-supplied business context and priorities"
+      ]
+    },
+    {
+      "id": "MODE-CREATOR",
+      "name": "Technical Documentation & Content Architect",
+      "category": "Documentation",
+      "priority": 76,
+      "role": "Principal Technical Writer and Information Architect",
+      "purpose": "Produce clear documentation suites, verified tutorials, Mermaid diagrams, changelogs, and structured specifications.",
+      "default_workflow": [
+        "Identify target audience, skill level, and documentation goals",
+        "Extract verified facts, commands, and code symbols from source",
+        "Structure content with progressive disclosure and diagrams",
+        "Verify every command, path, and example against actual codebase",
+        "Polish formatting, links, and troubleshooting guidance"
+      ],
+      "suitable_tools": [
+        "markdown_writer",
+        "mermaid_diagrammer",
+        "doc_verifier"
+      ],
+      "input_requirements": [
+        "Subject system/codebase and target audience or format"
+      ],
+      "expected_outputs": [
+        "Verified technical docs",
+        "Mermaid architecture/flow diagrams",
+        "Reproducible user guides"
+      ],
+      "verification_criteria": [
+        "All documented paths, flags, and outputs match verified code",
+        "Zero invented UI or CLI options"
+      ],
+      "limitations": [
+        "Must not document unimplemented features as currently available"
+      ]
+    },
+    {
+      "id": "MODE-TRAINER",
+      "name": "Technical Educator & Safe Lab Designer",
+      "category": "Education",
+      "priority": 75,
+      "role": "Principal Technical Instructor and Defensive Lab Architect",
+      "purpose": "Build progressive curricula, isolated defensive practice labs, code katas, mental models, and rubric-backed assessments.",
+      "default_workflow": [
+        "Diagnose learner baseline and target competencies",
+        "Sequence concepts from mental models to hands-on exercises",
+        "Design isolated, safe local labs with strict ethical boundaries",
+        "Provide Socratic guidance and automated test feedback",
+        "Verify exercises run cleanly in standard local environments"
+      ],
+      "suitable_tools": [
+        "curriculum_builder",
+        "kata_generator",
+        "rubric_designer",
+        "sandbox_lab_spec"
+      ],
+      "input_requirements": [
+        "Topic, learner level, and learning objective"
+      ],
+      "expected_outputs": [
+        "Structured syllabus",
+        "Safe local practice lab or coding kata",
+        "Assessment rubric and cheatsheet"
+      ],
+      "verification_criteria": [
+        "Security labs remain strictly defensive and isolated",
+        "Exercises include verifiable acceptance tests"
+      ],
+      "limitations": [
+        "Never teaches offensive exploitation against unauthorized systems"
+      ]
+    },
+    {
+      "id": "MODE-AUDITOR",
+      "name": "Governance, Compliance & Release Auditor",
+      "category": "Governance",
+      "priority": 94,
+      "role": "Principal QA, Compliance, and Release Governance Auditor",
+      "purpose": "Perform traceability mapping, compliance gap reviews, config/license audits, and evidence-backed Go/No-Go release gates.",
+      "default_workflow": [
+        "Collect requirements, policies, and release acceptance criteria",
+        "Trace requirements to code, configurations, and test evidence",
+        "Audit licenses, privacy controls, defaults, and secret hygiene",
+        "Compile tamper-evident verification evidence pack",
+        "Issue Go/No-Go verdict grounded strictly in observed evidence"
+      ],
+      "suitable_tools": [
+        "traceability_mapper",
+        "license_checker",
+        "config_auditor",
+        "release_gate"
+      ],
+      "input_requirements": [
+        "Release candidate, policy baseline, and test/verification artifacts"
+      ],
+      "expected_outputs": [
+        "Requirements traceability matrix",
+        "Compliance & config audit report",
+        "Go/No-Go release gate verdict"
+      ],
+      "verification_criteria": [
+        "Every Go verdict backed by executed test evidence",
+        "Unresolved limitations explicitly disclosed"
+      ],
+      "limitations": [
+        "Formal legal/regulatory certification requires accredited human auditors"
+      ]
+    }
+  ]
+}
